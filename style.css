@@ -1,0 +1,73 @@
+/* Estilos personalizados para garantir acessibilidade extra */
+body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    transition: font-size 0.2s ease, background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Classe de Alto Contraste */
+.alto-contraste {
+    background-color: #000000 !important;
+    color: #ffffff !important;
+}
+
+.alto-contraste .bg-card,
+.alto-contraste .bg-white,
+.alto-contraste .bg-blue-50,
+.alto-contraste .bg-green-50,
+.alto-contraste .bg-amber-50,
+.alto-contraste .bg-red-50 {
+    background-color: #121212 !important;
+    color: #ffffff !important;
+    border: 2px solid #ffffff !important;
+}
+
+.alto-contraste button,
+.alto-contraste a {
+    background-color: #ffff00 !important;
+    color: #000000 !important;
+    border: 2px solid #ffffff !important;
+}
+
+.alto-contraste button:hover,
+.alto-contraste a:hover {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+}
+
+.alto-contraste p,
+.alto-contraste h1,
+.alto-contraste h2,
+.alto-contraste h3,
+.alto-contraste span,
+.alto-contraste li {
+    color: #ffffff !important;
+}
+
+/* Tamanhos de Fonte Dinâmicos */
+.fonte-normal {
+    font-size: 1.125rem;
+}
+
+/* Iniciamos com 18px que é excelente para idosos */
+.fonte-grande {
+    font-size: 1.375rem;
+}
+
+/* 22px */
+.fonte-gigante {
+    font-size: 1.625rem;
+}
+
+/* 26px */
+
+.titulo-normal {
+    font-size: 1.875rem;
+}
+
+.titulo-grande {
+    font-size: 2.25rem;
+}
+
+.titulo-gigante {
+    font-size: 2.625rem;
+}

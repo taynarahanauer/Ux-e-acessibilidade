@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Segurança Digital Sem Mistério - Guia para a Melhor Idade</title>
+    <!-- Tailwind CSS para estilização moderna e rápida -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons para ícones bonitos e amigáveis -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-100 text-gray-900 min-h-screen pb-12 fonte-normal flex flex-col transition-all duration-150">
+
+    <!-- Barra de Acessibilidade Superior (Fixa) -->
+    <header class="sticky top-0 z-50 bg-blue-800 text-white shadow-md p-4 transition-colors duration-300" id="header-principal">
+        <div class="max-w-4xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div class="p-2 bg-blue-600 rounded-full">
+                    <i data-lucide="shield-check" class="w-8 h-8 text-white"></i>
+                </div>
+                <div>
+                    <h1 class="font-bold text-xl md:text-2xl" id="titulo-app">Internet Segura para Idosos</h1>
+                    <p class="text-xs text-blue-200">Aprenda a se proteger de golpes no celular e computador</p>
+                </div>
+            </div>
+            
+            <!-- Controles de Acessibilidade -->
+            <div class="flex flex-wrap items-center gap-3 bg-blue-900/50 p-2 rounded-lg border border-blue-700 w-full md:w-auto justify-center">
+                <span class="text-xs font-semibold uppercase tracking-wider mr-1 text-blue-200 flex items-center gap-1">
+                    <i data-lucide="accessibility" class="w-4 h-4"></i> Acessibilidade:
+                </span>
+                
+                <!-- Ajuste de Fonte -->
+                <div class="flex items-center bg-blue-800 rounded border border-blue-600 overflow-hidden">
+                    <button onclick="mudarFonte('diminuir')" class="px-3 py-1 bg-blue-700 hover:bg-blue-600 font-bold text-sm border-r border-blue-600" title="Diminuir Letra">A-</button>
+                    <button onclick="mudarFonte('normal')" class="px-3 py-1 bg-blue-800 hover:bg-blue-700 font-bold text-sm border-r border-blue-600" title="Tamanho de Letra Padrão">A</button>
+                    <button onclick="mudarFonte('aumentar')" class="px-3 py-1 bg-blue-700 hover:bg-blue-600 font-bold text-sm" title="Aumentar Letra">A+</button>
+                </div>
+
+                <!-- Alto Contraste -->
+                <button onclick="alternarContraste()" class="px-3 py-1 bg-amber-500 hover:bg-amber-400 text-gray-950 font-bold rounded text-sm flex items-center gap-1 transition-colors" id="btn-contraste">
+                    <i data-lucide="eye" class="w-4 h-4"></i> Contraste
+                </button>
+                
+                <!-- Parar de Ouvir -->
+                <button onclick="pararVoz()" id="btn-parar-voz" class="hidden px-3 py-1 bg-red-600 hover:bg-red-500 text-white font-bold rounded text-sm flex items-center gap-1 animate-pulse">
+                    <i data-lucide="volume-x" class="w-4 h-4"></i> Parar Voz
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="max-w-4xl mx-auto px-4 mt-6 flex-grow w-full">
+        
+        <!-- Mensagem de Boas-vindas amigável -->
+        <section class="bg-white rounded-2xl p-6 shadow-sm mb-6 border-l-8 border-green-500 flex flex-col md:flex-row items-start gap-6 bg-card">
+            <div class="p-4 bg-green-100 rounded-full text-green-700 flex-shrink-0 self-center md:self-start">
+                <i data-lucide="smile" class="w-12 h-12"></i>
+            </div>
+            <div class="space-y-3">
+                <h2 class="text-2xl font-bold text-green-800 flex items-center gap-2">
+                    Olá! Seja muito bem-vindo(a)!
+                </h2>
+                <p class="text-gray-700 leading-relaxed">
+                    Este espaço foi feito com muito carinho para ajudar você a navegar na internet de forma <strong>tranquila, independente e segura</strong>. Se tiver dificuldade em ler, clique nos botões de <strong class="text-blue-700">Ouvir Texto <i data-lucide="volume-2" class="inline w-5 h-5 align-text-bottom"></i></strong> para escutar as dicas!
+                </p>
+                <button onclick="lerTexto('Olá! Seja muito bem-vindo ao nosso aplicativo de segurança digital. Este espaço foi feito com carinho para ajudar você a navegar na internet de forma tranquila e segura. Se preferir ouvir, use nossos botões de voz espalhados pela tela.')" class="bg-green-600 text-white px-5 py-2 rounded-xl font-bold flex items-center gap-2 hover:bg-green-700 text-lg shadow transition-transform active:scale-95">
+                    <i data-lucide="volume-2" class="w-6 h-6"></i> Ouvir Boas-Vindas
+                </button>
+            </div>
+        </section>
+
+        <!-- Menu de Navegação por Abas (Botões grandes e fáceis de clicar) -->
+        <nav class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-8">
+            <button onclick="mudarAba('dicas')" id="aba-dicas" class="py-4 px-6 rounded-xl font-bold text-xl flex items-center justify-center gap-3 transition-all duration-200 border-2 shadow-sm bg-blue-600 text-white border-blue-700">
+                <i data-lucide="book-open" class="w-6 h-6"></i> 1. Dicas de Segurança
+            </button>
+            <button onclick="mudarAba('simulador')" id="aba-simulador" class="py-4 px-6 rounded-xl font-bold text-xl flex items-center justify-center gap-3 transition-all duration-200 border-2 shadow-sm bg-white text-blue-700 border-blue-200 hover:bg-blue-50">
+                <i data-lucide="gamepad-2" class="w-6 h-6"></i> 2. Treino de Golpes
+            </button>
+            <button onclick="mudarAba('ajuda')" id="aba-ajuda" class="py-4 px-6 rounded-xl font-bold text-xl flex items-center justify-center gap-3 transition-all duration-200 border-2 shadow-sm bg-white text-red-600 border-red-200 hover:bg-red-50">
+                <i data-lucide="phone-call" class="w-6 h-6"></i> 3. Ajuda e Contatos
+            </button>
+        </nav>
+
+        <!-- SEÇÃO 1: DICAS DE SEGURANÇA -->
+        <section id="secao-dicas" class="space-y-6">
+            <div class="flex items-center justify-between">
+                <h2 class="text-2xl font-bold text-gray-800 flex items-center gap-2">
+                    <i data-lucide="book-open" class="text-blue-600 w-8 h-8"></i> Dicas Importantes para o Dia a Dia
+                </h2>
+                <button onclick="lerSecaoDicas()" class="bg-blue-100 text-blue-800 px-4 py-2 rounded-lg font-bold flex items-center gap-2 hover:bg-blue-200" title="Ouvir todas as dicas">
+                    <i data-lucide="volume-2" class="w-5 h-5"></i> Ouvir Tudo
+                </button>
+            </div>
+
+            <!-- Dica 1: WhatsApp e Mensagens -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 space-y-4 bg-card">
+                <div class="flex items-center gap-3 text-emerald-600">
+                    <div class="p-3 bg-emerald-100 rounded-xl">
+                        <i data-lucide="message-square-warning" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-bold">Mensagens e Pedidos de Dinheiro (WhatsApp)</h3>
+                </div>
+                <p class="text-gray-700 leading-relaxed">
+                    Se algum amigo ou parente (como filho ou neto) mandar mensagem dizendo que <strong>mudou de número</strong> e pedir dinheiro emprestado, <strong>NÃO mande o dinheiro na hora!</strong>
+                </p>
+                <div class="bg-emerald-50 p-4 rounded-xl border-l-4 border-emerald-500 space-y-2">
+                    <p class="font-bold text-emerald-950 flex items-center gap-2">
+                        <i data-lucide="shield" class="w-5 h-5 text-emerald-600 flex-shrink-0"></i> O que fazer:
+                    </p>
+                    <ul class="list-disc pl-5 space-y-1 text-emerald-900">
+                        <li>Ligue para o número antigo do parente para confirmar se ele realmente mudou de celular.</li>
+                        <li>Faça uma ligação de vídeo simples para ver se é mesmo a pessoa antes de transferir qualquer valor.</li>
+                    </ul>
+                </div>
+                <button onclick="lerTexto('WhatsApp e Pedidos de Dinheiro. Se algum amigo ou parente mandar mensagem dizendo que mudou de número e pedir dinheiro emprestado, não mande o dinheiro na hora! O que fazer: Ligue para o número antigo do parente para confirmar se ele realmente mudou de celular. Faça uma ligação de vídeo para ver se é mesmo a pessoa.')" class="text-blue-700 hover:text-blue-800 font-bold flex items-center gap-1 text-lg">
+                    <i data-lucide="volume-2" class="w-5 h-5"></i> Ouvir esta dica
+                </button>
+            </div>
+
+            <!-- Dica 2: Ligações de Banco Falsas -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 space-y-4 bg-card">
+                <div class="flex items-center gap-3 text-red-600">
+                    <div class="p-3 bg-red-100 rounded-xl">
+                        <i data-lucide="phone-off" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-bold">Ligações Falsas de Banco (Golpe da Falsa Central)</h3>
+                </div>
+                <p class="text-gray-700 leading-relaxed">
+                    Criminosos ligam fingindo ser funcionários do banco. Eles dizem que sua conta foi invadida ou que há uma compra suspeita e pedem para você fazer uma transferência, cancelar algo ou passar sua senha.
+                </p>
+                <div class="bg-red-50 p-4 rounded-xl border-l-4 border-red-500 space-y-2">
+                    <p class="font-bold text-red-950 flex items-center gap-2">
+                        <i data-lucide="shield-alert" class="w-5 h-5 text-red-600 flex-shrink-0"></i> Regra de Ouro:
+                    </p>
+                    <ul class="list-disc pl-5 space-y-1 text-red-900">
+                        <li><strong>O banco NUNCA telefona pedindo senhas</strong> ou pedindo para fazer um PIX para "resolver uma fraude".</li>
+                        <li>Se receber essa ligação, desligue imediatamente e ligue para o número oficial que está atrás do seu cartão plástico de banco.</li>
+                    </ul>
+                </div>
+                <button onclick="lerTexto('Ligações Falsas de Banco. Criminosos ligam fingindo ser funcionários do banco e alegam uma compra suspeita. Regra de Ouro: O banco nunca telefona pedindo senhas ou pedindo para fazer um PIX. Se receber essa ligação, desligue imediatamente e ligue para o número oficial atrás do seu cartão.')" class="text-blue-700 hover:text-blue-800 font-bold flex items-center gap-1 text-lg">
+                    <i data-lucide="volume-2" class="w-5 h-5"></i> Ouvir esta dica
+                </button>
+            </div>
+
+            <!-- Dica 3: Links e Prêmios Mentirosos -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 space-y-4 bg-card">
+                <div class="flex items-center gap-3 text-amber-600">
+                    <div class="p-3 bg-amber-100 rounded-xl">
+                        <i data-lucide="gift" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-bold">Prêmios, Brindes e Promoções por Link</h3>
+                </div>
+                <p class="text-gray-700 leading-relaxed">
+                    Muitas mensagens pelo celular dizem que você ganhou um grande prêmio ou uma promoção de aniversário (por exemplo do Boticário, Correios, ou marcas famosas) e pedem para você preencher dados em um link.
+                </p>
+                <div class="bg-amber-50 p-4 rounded-xl border-l-4 border-amber-500 space-y-2">
+                    <p class="font-bold text-amber-950 flex items-center gap-2">
+                        <i data-lucide="help-circle" class="w-5 h-5 text-amber-600 flex-shrink-0"></i> Como desconfiar:
+                    </p>
+                    <ul class="list-disc pl-5 space-y-1 text-amber-900">
+                        <li>Se você não comprou nenhuma rifa ou sorteio, você não ganhou do nada. Desconfie de coisas fáceis demais.</li>
+                        <li>Não clique em links de mensagens de desconhecidos ou que prometem prêmios rápidos.</li>
+                    </ul>
+                </div>
+                <button onclick="lerTexto('Prêmios e Promoções por Link. Mensagens dizem que você ganhou um prêmio ou brinde e pedem para clicar em links. Como desconfiar: Se você não comprou nada ou participou de sorteio, você não ganhou do nada. Não clique em links enviados por desconhecidos.')" class="text-blue-700 hover:text-blue-800 font-bold flex items-center gap-1 text-lg">
+                    <i data-lucide="volume-2" class="w-5 h-5"></i> Ouvir esta dica
+                </button>
+            </div>
+
+            <!-- Dica 4: Senhas Fortes -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 space-y-4 bg-card">
+                <div class="flex items-center gap-3 text-blue-600">
+                    <div class="p-3 bg-blue-100 rounded-xl">
+                        <i data-lucide="key-round" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-bold">Cuidados importantes com suas Senhas</h3>
+                </div>
+                <p class="text-gray-700 leading-relaxed">
+                    Sua senha é como a chave da sua casa. Se alguém tiver a chave, pode entrar e pegar tudo sem bater na porta.
+                </p>
+                <div class="bg-blue-50 p-4 rounded-xl border-l-4 border-blue-500 space-y-2">
+                    <p class="font-bold text-blue-950 flex items-center gap-2">
+                        <i data-lucide="check-circle-2" class="w-5 h-5 text-blue-600 flex-shrink-0"></i> Dicas para suas chaves virtuais:
+                    </p>
+                    <ul class="list-disc pl-5 space-y-1 text-blue-900">
+                        <li><strong>Não use datas óbvias:</strong> Evite usar sua data de nascimento ou de filhos como senha.</li>
+                        <li><strong>Anotações seguras:</strong> Se precisar anotar as senhas para não esquecer, guarde esse papel físico bem escondido em casa, em uma gaveta trancada, e nunca salve foto das senhas no seu celular.</li>
+                    </ul>
+                </div>
+                <button onclick="lerTexto('Cuidados com suas Senhas. Sua senha é a chave da sua casa. Evite usar datas de nascimento como senha. Se precisar anotar, guarde o papel em uma gaveta segura em casa. Nunca tire fotos das suas senhas com o celular.')" class="text-blue-700 hover:text-blue-800 font-bold flex items-center gap-1 text-lg">
+                    <i data-lucide="volume-2" class="w-5 h-5"></i> Ouvir esta dica
+                </button>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 2: SIMULADOR DE GOLPES (QUIZ INTERATIVO) -->
+        <section id="secao-simulador" class="hidden space-y-6">
+            <div class="bg-white rounded-2xl p-6 shadow-sm bg-card">
+                <div class="space-y-2">
+                    <h2 class="text-2xl font-bold text-gray-800 flex items-center gap-2">
+                        <i data-lucide="gamepad-2" class="text-blue-600 w-8 h-8"></i> Jogo de Treinamento: É golpe ou é seguro?
+                    </h2>
+                    <p class="text-gray-600">
+                        Leia a situação na tela e decida o que você faria. Errar aqui serve para aprender de forma segura!
+                    </p>
+                </div>
+                
+                <!-- Caixa do Jogo / Pergunta -->
+                <div id="caixa-quiz" class="mt-6 border-2 border-dashed border-blue-200 rounded-xl p-6 bg-blue-50/50 space-y-6">
+                    <div class="flex justify-between items-center text-sm font-semibold text-blue-800">
+                        <span id="progresso-quiz">Pergunta 1 de 4</span>
+                        <span id="pontos-quiz" class="bg-blue-100 px-3 py-1 rounded-full text-blue-800">Pontuação: 0</span>
+                    </div>
+
+                    <!-- Pergunta Texto -->
+                    <div class="space-y-3">
+                        <p id="enunciado-pergunta" class="font-bold text-xl text-gray-800"></p>
+                        <!-- Imagem simulada (caixa cinza de mensagem) -->
+                        <div id="simulador-visual" class="bg-white border border-gray-200 rounded-lg p-4 font-mono text-sm max-w-md mx-auto shadow-inner text-gray-800 whitespace-pre-wrap"></div>
+                    </div>
+
+                    <!-- Ações / Botões Grandes de Escolha -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+                        <button onclick="responderQuiz(true)" class="py-4 px-6 bg-red-600 hover:bg-red-700 text-white font-bold rounded-xl text-lg shadow flex flex-col items-center justify-center gap-1 transition-transform active:scale-95">
+                            <span class="text-xs uppercase opacity-75">Acho suspeito!</span>
+                            <span class="flex items-center gap-2"><i data-lucide="alert-triangle" class="w-6 h-6"></i> É GOLPE!</span>
+                        </button>
+                        <button onclick="responderQuiz(false)" class="py-4 px-6 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-lg shadow flex flex-col items-center justify-center gap-1 transition-transform active:scale-95">
+                            <span class="text-xs uppercase opacity-75">Parece correto!</span>
+                            <span class="flex items-center gap-2"><i data-lucide="check-circle" class="w-6 h-6"></i> É SEGURO / CLICO</span>
+                        </button>
+                    </div>
+
+                    <!-- Botão de voz para a situação do jogo -->
+                    <div class="text-center">
+                        <button onclick="ouvirPerguntaAtual()" class="inline-flex items-center gap-2 text-blue-700 hover:text-blue-800 font-bold text-lg bg-white px-4 py-2 rounded-lg border border-blue-200 shadow-sm">
+                            <i data-lucide="volume-2" class="w-6 h-6 text-blue-600"></i> Ouvir a situação e opções
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Resultado do jogo (Surgirá no final) -->
+                <div id="resultado-quiz" class="hidden mt-6 text-center space-y-4 p-6 bg-green-50 border-2 border-green-200 rounded-2xl">
+                    <i data-lucide="trophy" class="w-16 h-16 text-yellow-500 mx-auto animate-bounce"></i>
+                    <h3 class="text-2xl font-bold text-green-800">Parabéns por concluir o treino!</h3>
+                    <p id="texto-resultado" class="text-lg text-green-950"></p>
+                    <button onclick="reiniciarQuiz()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-6 py-3 rounded-xl shadow-md text-lg inline-flex items-center gap-2 transition-transform active:scale-95">
+                        <i data-lucide="rotate-ccw" class="w-5 h-5"></i> Jogar de Novo
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 3: AJUDA E CONTATOS (BOTÃO DE EMERGÊNCIA) -->
+        <section id="secao-ajuda" class="hidden space-y-6">
+            <div class="bg-white rounded-2xl p-6 shadow-sm space-y-6 bg-card">
+                <div class="space-y-2">
+                    <h2 class="text-2xl font-bold text-gray-800 flex items-center gap-2">
+                        <i data-lucide="phone-call" class="text-red-600 w-8 h-8"></i> O que fazer e para quem ligar em caso de dúvidas?
+                    </h2>
+                    <p class="text-gray-600">
+                        Se você desconfiou de uma mensagem, foi vítima de um golpe ou precisa de apoio rápido, utilize os canais abaixo.
+                    </p>
+                </div>
+
+                <!-- Botão de Emergência Vermelho Principal -->
+                <div class="bg-red-50 border-2 border-red-200 rounded-2xl p-6 text-center space-y-4">
+                    <div class="w-16 h-16 bg-red-100 text-red-600 rounded-full flex items-center justify-center mx-auto">
+                        <i data-lucide="shield-alert" class="w-10 h-10"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-red-900">Está desconfiado(a) de algo agora mesmo?</h3>
+                    <p class="text-red-950 max-w-lg mx-auto">
+                        A recomendação mais importante se receber ligações ou mensagens estranhas é <strong>parar tudo o que está fazendo e falar com uma pessoa de total confiança</strong> da sua família ou amigos.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                        <button onclick="discarTelefone('190')" class="w-full sm:w-auto bg-red-600 hover:bg-red-700 text-white font-bold px-6 py-4 rounded-xl text-lg flex items-center justify-center gap-3 shadow transition-transform active:scale-95">
+                            <i data-lucide="phone" class="w-6 h-6"></i> Ligar para a Polícia (190)
+                        </button>
+                        <button onclick="discarTelefone('0800')" class="w-full sm:w-auto bg-blue-800 hover:bg-blue-700 text-white font-bold px-6 py-4 rounded-xl text-lg flex items-center justify-center gap-3 shadow transition-transform active:scale-95">
+                            <i data-lucide="building-2" class="w-6 h-6"></i> Ouvir Telefone do seu Banco
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Formulário de Contato de Confiança (Salva na memória do navegador para ficar sempre guardado) -->
+                <div class="border border-gray-200 rounded-xl p-5 space-y-4">
+                    <h3 class="text-xl font-bold text-gray-800 flex items-center gap-2">
+                        <i data-lucide="user-check" class="text-green-600 w-6 h-6"></i> Seu Contato de Confiança Cadastrado
+                    </h3>
+                    <p class="text-sm text-gray-500">
+                        Preencha o nome e o número de telefone de um filho, neto, ou amigo próximo. Ele ficará salvo aqui na tela para quando você precisar de ajuda rápida.
+                    </p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label for="nome-confianca" class="block text-sm font-semibold text-gray-700 mb-1">Nome do Contato:</label>
+                            <input type="text" id="nome-confianca" placeholder="Ex: Meu Filho Carlos" class="w-full p-3 border border-gray-300 rounded-lg text-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label for="tel-confianca" class="block text-sm font-semibold text-gray-700 mb-1">Telefone (com DDD):</label>
+                            <input type="tel" id="tel-confianca" placeholder="Ex: (11) 99999-9999" class="w-full p-3 border border-gray-300 rounded-lg text-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                        </div>
+                    </div>
+                    
+                    <div class="flex gap-3">
+                        <button onclick="salvarContato()" class="bg-green-600 hover:bg-green-700 text-white font-bold px-6 py-3 rounded-lg flex items-center gap-2 shadow text-md">
+                            <i data-lucide="save" class="w-5 h-5"></i> Salvar Contato
+                        </button>
+                        <button onclick="apagarContato()" class="text-red-600 hover:bg-red-50 font-bold px-4 py-3 rounded-lg text-md">
+                            Limpar Campo
+                        </button>
+                    </div>
+
+                    <!-- Exibição do Contato Ativo -->
+                    <div id="cartao-contato" class="hidden bg-green-50 p-4 rounded-xl border border-green-200 flex flex-col sm:flex-row justify-between items-center gap-4">
+                        <div>
+                            <p class="text-xs text-green-700 uppercase font-bold tracking-wider">Seu Contato de Confiança:</p>
+                            <p id="exibir-nome" class="font-bold text-lg text-green-950"></p>
+                            <p id="exibir-tel" class="text-green-900"></p>
+                        </div>
+                        <div class="flex gap-2 w-full sm:w-auto">
+                            <a id="btn-ligar-confianca" href="#" class="w-full sm:w-auto text-center bg-green-600 hover:bg-green-500 text-white font-bold px-4 py-3 rounded-lg flex items-center justify-center gap-2 shadow">
+                                <i data-lucide="phone-call" class="w-5 h-5"></i> Ligar Agora
+                            </a>
+                            <a id="btn-whats-confianca" href="#" target="_blank" class="w-full sm:w-auto text-center bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-4 py-3 rounded-lg flex items-center justify-center gap-2 shadow">
+                                <i data-lucide="message-circle" class="w-
